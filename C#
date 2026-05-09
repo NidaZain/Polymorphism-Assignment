@@ -1,0 +1,53 @@
+using System;
+
+// Define an interface named IQuittable
+// Any class that implements this interface must include a Quit() method
+interface IQuittable
+{
+    // Method declaration with no body
+    void Quit();
+}
+
+// Define the Employee class
+// This class implements the IQuittable interface
+class Employee : IQuittable
+{
+    // Public property to store the employee's first name
+    public string FirstName { get; set; }
+
+    // Public property to store the employee's last name
+    public string LastName { get; set; }
+
+    // Implement the Quit() method required by the interface
+    public void Quit()
+    {
+        // Display a message showing that the employee has quit
+        Console.WriteLine(FirstName + " " + LastName + " has quit the job.");
+    }
+}
+
+// Main program class
+class Program
+{
+    // Entry point of the console application
+    static void Main(string[] args)
+    {
+        // Create an Employee object
+        Employee emp = new Employee();
+
+        // Assign values to the employee's properties
+        emp.FirstName = "John";
+        emp.LastName = "Smith";
+
+        // Use polymorphism:
+        // Create an object of interface type IQuittable
+        // and assign it an Employee object because Employee implements IQuittable
+        IQuittable quittable = emp;
+
+        // Call the Quit() method using the interface object
+        quittable.Quit();
+
+        // Keep the console window open until a key is pressed
+        Console.ReadLine();
+    }
+}
